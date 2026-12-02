@@ -1,4 +1,7 @@
 # Sistem akun Wiliy Mart
+- [ ] Selesaikan verifikasi dan pengiriman sitemap Google Search Console yang sedang berjalan
+- [ ] Tambahkan marketplace: Seller Center dengan persetujuan admin, wishlist, notifikasi pribadi, dan chat bermoderasi
+- [ ] Izinkan penjual mengunggah foto produk dan membersihkan latar/pencahayaan dengan AI Gateway
 - [x] Profil, alamat, foto privat, dan pembatasan akses pelanggan
 - [x] Pilihan akun, daftar, login email/username, verifikasi dan pemulihan password
 - [x] Dashboard, edit profil, alamat, pesanan, dan keamanan
