@@ -43,3 +43,7 @@ use the editor.
 
 - Registration photo drafts remain local in IndexedDB until verified sign-in; upload only to the authenticated owner folder and expire drafts after one day.
 - Operational customer reads require an explicit admin role check, while customer account functions always retain their owner filters.
+- Preserve the parent customer order and nullable official-product ownership; `place_order` must derive seller ownership from stored products and create seller-only fulfillment records, preventing browser price trust or cross-seller order exposure.
+- Grant the seller role only inside the admin-checked application-review function; seller products, fulfillment, and image paths must additionally verify ownership of an approved store.
+- Keep chat, reports, and notifications behind participant/owner RLS and authenticated server functions; create event notifications in database triggers and expose only safe public store-card fields.
+- Run product-photo enhancement only on explicit seller action through the server-side AI Gateway, save outputs in the private store-scoped image folder, and preserve the original until the seller accepts the preview.

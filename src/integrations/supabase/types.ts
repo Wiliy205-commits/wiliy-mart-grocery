@@ -31,6 +31,7 @@ export type Database = {
           user_id: string
           village: string
         }
+        ComputedFields: never
         Insert: {
           city: string
           created_at?: string
@@ -82,6 +83,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -110,6 +112,7 @@ export type Database = {
           quantity: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           line_total: number
@@ -161,6 +164,7 @@ export type Database = {
           user_id: string | null
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           created_at?: string
@@ -211,6 +215,7 @@ export type Database = {
           stock: number
           unit: string | null
         }
+        ComputedFields: never
         Insert: {
           category_id?: string | null
           compare_at_price?: number | null
@@ -269,6 +274,7 @@ export type Database = {
           updated_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -303,6 +309,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -342,7 +349,7 @@ export type Database = {
       set_default_address: { Args: { _id: string }; Returns: undefined }
     }
     Enums: {
-      app_role: "admin" | "user"
+      app_role: "admin" | "user" | "seller"
       order_status:
         | "pending"
         | "processing"
@@ -477,7 +484,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "user"],
+      app_role: ["admin", "user", "seller"],
       order_status: [
         "pending",
         "processing",
