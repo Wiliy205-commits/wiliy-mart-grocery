@@ -102,6 +102,232 @@ export type Database = {
         }
         Relationships: []
       }
+      conversation_reports: {
+        Row: {
+          admin_note: string | null
+          conversation_id: string
+          created_at: string
+          details: string
+          id: string
+          order_id: string | null
+          reason: string
+          reporter_id: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          conversation_id: string
+          created_at?: string
+          details: string
+          id?: string
+          order_id?: string | null
+          reason: string
+          reporter_id: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          admin_note?: string | null
+          conversation_id?: string
+          created_at?: string
+          details?: string
+          id?: string
+          order_id?: string | null
+          reason?: string
+          reporter_id?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversation_reports_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversation_reports_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversation_reports_reporter_id_fkey"
+            columns: ["reporter_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversation_reports_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      conversations: {
+        Row: {
+          buyer_id: string
+          created_at: string
+          id: string
+          last_message_at: string | null
+          order_id: string | null
+          product_id: string | null
+          store_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          buyer_id: string
+          created_at?: string
+          id?: string
+          last_message_at?: string | null
+          order_id?: string | null
+          product_id?: string | null
+          store_id: string
+          updated_at?: string
+        }
+        Update: {
+          buyer_id?: string
+          created_at?: string
+          id?: string
+          last_message_at?: string | null
+          order_id?: string | null
+          product_id?: string | null
+          store_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversations_buyer_id_fkey"
+            columns: ["buyer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversations_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversations_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversations_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      messages: {
+        Row: {
+          body: string
+          conversation_id: string
+          created_at: string
+          id: string
+          is_hidden: boolean
+          read_at: string | null
+          sender_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          is_hidden?: boolean
+          read_at?: string | null
+          sender_id: string
+        }
+        Update: {
+          body?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          is_hidden?: boolean
+          read_at?: string | null
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notifications: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          kind: string
+          payload: NonNullable<Json>
+          read_at: string | null
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          kind: string
+          payload?: NonNullable<Json>
+          read_at?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          payload?: NonNullable<Json>
+          read_at?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       order_items: {
         Row: {
           id: string
@@ -110,6 +336,8 @@ export type Database = {
           product_id: string | null
           product_name: string
           quantity: number
+          seller_order_id: string | null
+          store_id: string | null
           unit_price: number
         }
         ComputedFields: never
@@ -120,6 +348,8 @@ export type Database = {
           product_id?: string | null
           product_name: string
           quantity: number
+          seller_order_id?: string | null
+          store_id?: string | null
           unit_price: number
         }
         Update: {
@@ -129,6 +359,8 @@ export type Database = {
           product_id?: string | null
           product_name?: string
           quantity?: number
+          seller_order_id?: string | null
+          store_id?: string | null
           unit_price?: number
         }
         Relationships: [
@@ -144,6 +376,20 @@ export type Database = {
             columns: ["product_id"]
             isOneToOne: false
             referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_seller_order_id_fkey"
+            columns: ["seller_order_id"]
+            isOneToOne: false
+            referencedRelation: "seller_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
             referencedColumns: ["id"]
           },
         ]
@@ -204,6 +450,7 @@ export type Database = {
           created_at: string
           description: string | null
           id: string
+          image_path: string | null
           image_url: string | null
           is_active: boolean
           is_featured: boolean
@@ -213,6 +460,7 @@ export type Database = {
           slug: string
           sold_count: number
           stock: number
+          store_id: string | null
           unit: string | null
         }
         ComputedFields: never
@@ -222,6 +470,7 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          image_path?: string | null
           image_url?: string | null
           is_active?: boolean
           is_featured?: boolean
@@ -231,6 +480,7 @@ export type Database = {
           slug: string
           sold_count?: number
           stock?: number
+          store_id?: string | null
           unit?: string | null
         }
         Update: {
@@ -239,6 +489,7 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          image_path?: string | null
           image_url?: string | null
           is_active?: boolean
           is_featured?: boolean
@@ -248,6 +499,7 @@ export type Database = {
           slug?: string
           sold_count?: number
           stock?: number
+          store_id?: string | null
           unit?: string | null
         }
         Relationships: [
@@ -256,6 +508,13 @@ export type Database = {
             columns: ["category_id"]
             isOneToOne: false
             referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
             referencedColumns: ["id"]
           },
         ]
@@ -303,6 +562,189 @@ export type Database = {
         }
         Relationships: []
       }
+      seller_applications: {
+        Row: {
+          admin_note: string | null
+          contact_phone: string
+          created_at: string
+          description: string
+          id: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["seller_application_status"]
+          store_address: string
+          store_name: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          contact_phone: string
+          created_at?: string
+          description?: string
+          id?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["seller_application_status"]
+          store_address: string
+          store_name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_note?: string | null
+          contact_phone?: string
+          created_at?: string
+          description?: string
+          id?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["seller_application_status"]
+          store_address?: string
+          store_name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "seller_applications_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "seller_applications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      seller_orders: {
+        Row: {
+          address: string
+          created_at: string
+          customer_name: string
+          id: string
+          notes: string | null
+          order_id: string
+          order_number: string
+          payment_method: Database["public"]["Enums"]["payment_method"]
+          status: Database["public"]["Enums"]["order_status"]
+          store_id: string
+          store_name: string
+          subtotal: number
+          updated_at: string
+          whatsapp: string
+        }
+        ComputedFields: never
+        Insert: {
+          address: string
+          created_at?: string
+          customer_name: string
+          id?: string
+          notes?: string | null
+          order_id: string
+          order_number: string
+          payment_method: Database["public"]["Enums"]["payment_method"]
+          status?: Database["public"]["Enums"]["order_status"]
+          store_id: string
+          store_name: string
+          subtotal: number
+          updated_at?: string
+          whatsapp: string
+        }
+        Update: {
+          address?: string
+          created_at?: string
+          customer_name?: string
+          id?: string
+          notes?: string | null
+          order_id?: string
+          order_number?: string
+          payment_method?: Database["public"]["Enums"]["payment_method"]
+          status?: Database["public"]["Enums"]["order_status"]
+          store_id?: string
+          store_name?: string
+          subtotal?: number
+          updated_at?: string
+          whatsapp?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "seller_orders_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "seller_orders_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stores: {
+        Row: {
+          application_id: string
+          contact_phone: string
+          created_at: string
+          description: string
+          id: string
+          is_active: boolean
+          name: string
+          owner_id: string
+          store_address: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          application_id: string
+          contact_phone: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          owner_id: string
+          store_address: string
+          updated_at?: string
+        }
+        Update: {
+          application_id?: string
+          contact_phone?: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          owner_id?: string
+          store_address?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stores_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: true
+            referencedRelation: "seller_applications"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stores_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -322,11 +764,74 @@ export type Database = {
         }
         Relationships: []
       }
+      wishlist: {
+        Row: {
+          created_at: string
+          id: string
+          product_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          product_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          product_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wishlist_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wishlist_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      can_manage_product_image: { Args: { _name: string }; Returns: boolean }
+      can_manage_store: { Args: { _store_id: string }; Returns: boolean }
+      can_view_conversation: {
+        Args: { _conversation_id: string }
+        Returns: boolean
+      }
+      create_store_seller_orders: {
+        Args: {
+          _address: string
+          _customer_name: string
+          _notes: string
+          _order_id: string
+          _order_number: string
+          _payment_method: Database["public"]["Enums"]["payment_method"]
+          _whatsapp: string
+        }
+        Returns: undefined
+      }
+      get_store_cards: {
+        Args: { _store_ids: string[] }
+        Returns: {
+          description: string
+          id: string
+          name: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -334,7 +839,16 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_store_owner: { Args: { _store_id: string }; Returns: boolean }
       login_email_for_username: { Args: { _username: string }; Returns: string }
+      mark_notification_read: {
+        Args: { _notification_id: string }
+        Returns: boolean
+      }
+      moderate_chat_message: {
+        Args: { _hide: boolean; _message_id: string }
+        Returns: boolean
+      }
       place_order: {
         Args: {
           _address: string
@@ -346,7 +860,20 @@ export type Database = {
         }
         Returns: Json
       }
+      review_chat_report: {
+        Args: { _admin_note?: string; _report_id: string; _status: string }
+        Returns: boolean
+      }
+      review_seller_application: {
+        Args: {
+          _admin_note?: string
+          _application_id: string
+          _decision: Database["public"]["Enums"]["seller_application_status"]
+        }
+        Returns: string
+      }
       set_default_address: { Args: { _id: string }; Returns: undefined }
+      store_is_active: { Args: { _store_id: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "user" | "seller"
@@ -357,6 +884,7 @@ export type Database = {
         | "completed"
         | "cancelled"
       payment_method: "cod" | "bank_transfer"
+      seller_application_status: "pending" | "approved" | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -493,6 +1021,7 @@ export const Constants = {
         "cancelled",
       ],
       payment_method: ["cod", "bank_transfer"],
+      seller_application_status: ["pending", "approved", "rejected"],
     },
   },
 } as const
